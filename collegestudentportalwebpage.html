@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #173b70;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #245493;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #245493;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #173b70;
+        }
+
+        a:focus, button:focus, input:focus,
+        select:focus, textarea:focus {
+            outline: 2px solid orange;
+        }
+
+        .feedback {
+            color: green;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #173b70;
+            color: white;
+            text-align: center;
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>College Student Portal</h1>
+        <p>Learn, Connect and Achieve</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#notices">Notices</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <main>
+        <section id="home">
+            <h2>Welcome, Student!</h2>
+            <p>Access your course information, college notices,
+            and student services from one place.</p>
+            <button type="button"
+                onclick="showMessage('Welcome to your student portal!')">
+                Get Started
+            </button>
+            <p id="welcomeMessage" class="feedback" aria-live="polite"></p>
+        </section>
+
+        <section id="courses">
+            <h2>Available Courses</h2>
+            <ul>
+                <li>Computer Science Engineering</li>
+                <li>Internet and Web Technology</li>
+                <li>Structured Programming Concepts</li>
+                <li>Fundamentals of Computer Systems</li>
+            </ul>
+            <button type="button"
+                onclick="showMessage('Please contact your department for course details.')">
+                View Course Details
+            </button>
+            <p id="courseMessage" class="feedback" aria-live="polite"></p>
+        </section>
+
+        <section id="notices">
+            <h2>Latest Notices</h2>
+            <p>Check this section for examination updates,
+            assignment deadlines, and college events.</p>
+        </section>
+
+        <section id="feedback">
+            <h2>Student Feedback Form</h2>
+
+            <form id="feedbackForm">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName"
+                    name="studentName" required minlength="2">
+
+                <label for="studentEmail">Email:</label>
+                <input type="email" id="studentEmail"
+                    name="studentEmail" required>
+
+                <label for="rating">Rate the Portal:</label>
+                <select id="rating" name="rating" required>
+                    <option value="">Select a rating</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Average">Average</option>
+                    <option value="Poor">Poor</option>
+                </select>
+
+                <label for="comments">Comments:</label>
+                <textarea id="comments" name="comments"
+                    rows="4" placeholder="Enter your feedback"
+                    required minlength="5"></textarea>
+
+                <button type="submit">Submit Feedback</button>
+                <button type="reset">Clear Form</button>
+            </form>
+
+            <p id="feedbackMessage" class="feedback"
+                role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 College Student Portal</p>
+    </footer>
+
+    <script>
+        function showMessage(message) {
+            document.getElementById("welcomeMessage").textContent = "";
+            document.getElementById("courseMessage").textContent = "";
+
+            if (message.includes("Welcome")) {
+                document.getElementById("welcomeMessage").textContent = message;
+            } else {
+                document.getElementById("courseMessage").textContent = message;
+            }
+        }
+
+        document.getElementById("feedbackForm").addEventListener(
+            "submit", function(event) {
+                event.preventDefault();
+
+                document.getElementById("feedbackMessage").textContent =
+                    "Thank you! Your feedback has been submitted successfully.";
+            }
+        );
+
+        document.getElementById("feedbackForm").addEventListener(
+            "reset", function() {
+                document.getElementById("feedbackMessage").textContent = "";
+            }
+        );
+    </script>
+
+</body>
+</html>

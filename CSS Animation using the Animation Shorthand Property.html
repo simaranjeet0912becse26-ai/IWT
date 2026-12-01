@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div{
+            height: 100px;
+            width: 100px;
+            background-color: red;
+            border: 2px solid blue;
+            /* animation-name: animation1; */
+            /* animation-duration: 10s; */
+            /* animation-delay: 2s; */
+            /* animation-timing-function: ease-in-out; */
+            /* animation-timing-function: linear; */
+            /* animation-direction: reverse; */
+            /* animation-iteration-count: 3; */
+            /* animation-iteration-count: infinite; */
+
+
+            animation: animation1 10s linear 2s reverse infinite;
+
+            /* animation: animation 1 10s;  these two are necessary  */
+        }
+
+        @keyframes animation1 {
+            from{
+                background-color: green;
+                transform: translateX(0px);
+            }
+            to{
+                background-color: blueviolet;
+                transform: translateX(500px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        
+    </div>
+</body>
+</html>

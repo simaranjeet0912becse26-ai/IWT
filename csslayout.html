@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .flex-container{
+        background-color: red;
+        border: 2px solid green;
+        width: 400px;  
+        /* display: inline-block; */
+        display:flex;
+        /* flex-direction: row-reverse; */
+         /* flex-direction: column-reverse; */
+         /* justify-content:space-around; */
+         /* flex-wrap : wrap;  */
+         /* flex-flow:row-reverse wrap-reverse ; */
+         
+
+    }
+    .flex-item{
+        background-color: aqua;
+        border: 2px solid violet;
+        width: 100px;
+        height: 100px;
+        
+    }
+    .c{flex-grow:2 ;}
+    .d{flex-shrink:4;}
+    </style>
+</head>
+<body>
+    <div class="flex-container">
+        <div class="flex-item a">flex item 2</div>
+        <div class="flex-item b">flex item 3</div>
+        <div class="flex-item c">flex item 4</div>
+        <div class="flex-item d">flex item 5</div>
+        <div class="flex-item e">flex item 6</div>
+    </div>
+</body>
+</html>
+

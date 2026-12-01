@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile</title>
+
+    <style>
+        /* Element selector */
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            background-color: #f0f4f8;
+        }
+
+        h1 {
+            color: blue;
+            text-align: center;
+        }
+
+        /* Class selector */
+        .profile {
+            background-color: white;
+            padding: 20px;
+            margin: 20px;
+            border: 2px solid lightblue;
+        }
+
+        /* ID selector */
+        #studentName {
+            color: green;
+        }
+
+        /* Attribute selector */
+        input[type="email"] {
+            border: 2px solid blue;
+            padding: 5px;
+        }
+
+        /* Combined selector */
+        .profile p {
+            font-size: 18px;
+        }
+
+        /* Specificity demonstration */
+        p {
+            color: red;
+        }
+
+        .highlight {
+            color: purple;
+        }
+
+        #special {
+            color: darkgreen;
+        }
+
+        /* Hover pseudo-class */
+        a:hover {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Profile</h1>
+
+    <div class="profile">
+        <h2 id="studentName">Student Name: Simranjeet Kaur</h2>
+
+        <p>Course: Computer Science Engineering</p>
+        <p>University: Chitkara University</p>
+
+        <p class="highlight">
+            This paragraph uses a class selector.
+        </p>
+
+        <p id="special" class="highlight">
+            This paragraph demonstrates CSS specificity.
+        </p>
+
+        <h3>Contact Information</h3>
+        <label for="email">Email:</label>
+        <input type="email" id="email"
+               value="student@example.com">
+
+        <p>
+            Visit:
+            <a href="https://www.chitkara.edu.in/">
+                University Website
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>

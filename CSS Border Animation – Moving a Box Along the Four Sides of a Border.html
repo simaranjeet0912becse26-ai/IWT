@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Border Animation</title>
+    <style>
+        body {
+            margin: 0;
+        }
+        .track {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            box-sizing: border-box;
+            border: 2px solid black;
+        }
+        .box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            animation: move-and-change-color 12s linear infinite;
+        }
+        @keyframes move-and-change-color {
+            0% {
+                top: 0;
+                left: 0;
+                background-color: red;
+            }
+            25% {
+                top: 0;
+                left: calc(100% - 100px);
+                background-color: blue;
+            }
+            50% {
+                top: calc(100% - 100px);
+                left: calc(100% - 100px);
+                background-color: green;
+            }
+            75% {
+                top: calc(100% - 100px);
+                left: 0;
+                background-color: orange;
+            }
+            100% {
+                top: 0;
+                left: 0;
+                background-color: red;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="track">
+        <div class="box"></div>
+    </div>
+</body>
+</html>
